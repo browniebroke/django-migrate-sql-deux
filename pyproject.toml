@@ -103,6 +103,7 @@ lint.per-file-ignores."tests/**/migrations*/*" = [
 lint.isort.known-first-party = [ "django_migrate_sql", "tests" ]
 
 [tool.pyproject-fmt]
+keep_full_version = true
 max_supported_python = "3.15"
 
 [tool.pytest.ini_options]
