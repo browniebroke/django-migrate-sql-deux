@@ -67,9 +67,7 @@ class AlterSQLState(MigrateSQLMixin, Operation):
     def database_backwards(self, app_label, schema_editor, from_state, to_state):
         pass
 
-    @property
-    def reversible(self):
-        return True
+    reversible = True
 
     def __init__(self, name, add_dependencies=None, remove_dependencies=None):
         """

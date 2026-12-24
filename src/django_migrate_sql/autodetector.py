@@ -99,7 +99,7 @@ class MigrationAutodetector(DjangoMigrationAutodetector):
         self.to_sql_graph = to_sql_graph or build_current_graph()
         self.from_sql_graph = getattr(self.from_state, "sql_state", None) or SQLStateGraph()
         self.from_sql_graph.build_graph()
-        self._sql_operations = []
+        self._sql_operations = {}
 
     def assemble_changes(self, keys, resolve_keys, sql_state):
         """
@@ -148,14 +148,14 @@ class MigrationAutodetector(DjangoMigrationAutodetector):
         deps = [
             OperationDependency(
                 app_label=dp[0],
-                model_name=SQL_BLOB,
+                model_name=SQL_BLOB,  # ty: ignore[invalid-argument-type]
                 field_name=dp[1],
-                type=self._sql_operations.get(dp),
+                type=self._sql_operations.get(dp),  # ty: ignore[invalid-argument-type]
             )
             for dp in dependencies
         ]
 
-        self.add_operation(app_label, operation, dependencies=deps)
+        self.add_operation(app_label, operation, dependencies=deps)  # ty: ignore[invalid-argument-type]
         self._sql_operations[(app_label, sql_name)] = operation
 
     def _generate_reversed_sql(self, keys, changed_keys):
