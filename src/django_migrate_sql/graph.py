@@ -3,7 +3,8 @@ from importlib import import_module
 
 from django.apps import apps
 from django.conf import settings
-from django.db.migrations.graph import CircularDependencyError, Node, NodeNotFoundError
+from django.db.migrations.exceptions import CircularDependencyError, NodeNotFoundError
+from django.db.migrations.graph import Node
 
 SQL_CONFIG_MODULE = settings.__dict__.get("SQL_CONFIG_MODULE", "sql_config")
 
@@ -102,7 +103,7 @@ def build_current_graph():
     """
     graph = SQLStateGraph()
     for app_name, config in apps.app_configs.items():
-        module_name = f"{config.module.__name__}.{SQL_CONFIG_MODULE}"
+        module_name = f"{config.module.__name__}.{SQL_CONFIG_MODULE}"  # ty: ignore[missing-union-attribute]
         try:
             module = import_module(module_name)
         except ModuleNotFoundError as exc:

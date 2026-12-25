@@ -1,9 +1,5 @@
-import django
 from django.db.migrations.operations import RunSQL
-from django.db.migrations.operations.base import Operation
-
-if django.VERSION >= (5, 1):
-    from django.db.migrations.operations.base import OperationCategory
+from django.db.migrations.operations.base import Operation, OperationCategory
 
 from .config import SQLItem
 from .graph import SQLStateGraph
@@ -25,8 +21,7 @@ class AlterSQLState(MigrateSQLMixin, Operation):
     This operation is generated separately from others since it does not affect database.
     """
 
-    if django.VERSION >= (5, 1):
-        category = OperationCategory.PYTHON
+    category = OperationCategory.PYTHON
 
     def describe(self):
         return f'Alter SQL state "{self.name}"'
@@ -72,9 +67,7 @@ class AlterSQLState(MigrateSQLMixin, Operation):
     def database_backwards(self, app_label, schema_editor, from_state, to_state):
         pass
 
-    @property
-    def reversible(self):
-        return True
+    reversible = True
 
     def __init__(self, name, add_dependencies=None, remove_dependencies=None):
         """
@@ -96,8 +89,7 @@ class BaseAlterSQL(MigrateSQLMixin, RunSQL):
     Base class for operations that alter database.
     """
 
-    if django.VERSION >= (5, 1):
-        category = OperationCategory.SQL
+    category = OperationCategory.SQL
 
     def __init__(self, name, sql, reverse_sql=None, state_operations=None, hints=None):
         super().__init__(sql, reverse_sql=reverse_sql, state_operations=state_operations, hints=hints)
@@ -110,8 +102,7 @@ class BaseAlterSQL(MigrateSQLMixin, RunSQL):
 
 
 class ReverseAlterSQL(BaseAlterSQL):
-    if django.VERSION >= (5, 1):
-        category = OperationCategory.ALTERATION
+    category = OperationCategory.ALTERATION
 
     def describe(self):
         return f'Reverse alter SQL "{self.name}"'
@@ -122,8 +113,7 @@ class AlterSQL(BaseAlterSQL):
     Updates SQL item with a new version.
     """
 
-    if django.VERSION >= (5, 1):
-        category = OperationCategory.ALTERATION
+    category = OperationCategory.ALTERATION
 
     def __init__(
         self,
@@ -185,8 +175,7 @@ class CreateSQL(BaseAlterSQL):
     Creates new SQL item in database.
     """
 
-    if django.VERSION >= (5, 1):
-        category = OperationCategory.ADDITION
+    category = OperationCategory.ADDITION
 
     def describe(self):
         return f'Create SQL "{self.name}"'
@@ -232,8 +221,7 @@ class CreateSQL(BaseAlterSQL):
 class DeleteSQL(BaseAlterSQL):
     """Deletes SQL item from database."""
 
-    if django.VERSION >= (5, 1):
-        category = OperationCategory.REMOVAL
+    category = OperationCategory.REMOVAL
 
     def describe(self):
         return f'Delete SQL "{self.name}"'

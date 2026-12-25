@@ -94,9 +94,9 @@ class Command(DjangoMigrateSQLMixin, LinearMigrationsMakeMigrationsCommand):
 
 Again, you should make sure that the app where your custom command is implemented is placed above all the other apps.
 
-#### Django 5.2+
+#### Custom `migrate` command
 
-If you're running Django 5.2 or newer, you should also do something similar for the `migrate` command. Django 5.2 introduces a system check to make sure both commands use the same `autodetector` class.
+You should also do something similar for the `migrate` command. Django has a system check to make sure both commands use the same `autodetector` class.
 
 If you run another app providing a custom `autodetector` class, you'll need to combine it with the `autodetector` from this package.
 

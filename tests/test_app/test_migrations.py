@@ -119,9 +119,10 @@ class BaseMigrateSQLTestCase(TestCase):
             else:
                 self.assertIsNone(key, f"Unexpected migration {expc_mig} was found.")
                 continue
+            assert key is not None
             migration = loader.disk_migrations[key]
             self.assertEqual({mig_name(dep) for dep in migration.dependencies}, set(dependencies))
-            mig_ops = [(op.__class__.__name__, op.name) for op in migration.operations]
+            mig_ops = [(op.__class__.__name__, op.name) for op in migration.operations]  # ty: ignore[missing-attribute]
             for op_group in op_groups:
                 self.assertTrue(contains_ordered(mig_ops, op_group))
 
@@ -536,7 +537,7 @@ class SQLDependenciesTestCase(BaseMigrateSQLTestCase):
         Graph with items that refer to themselves in their dependencies
         should raise an error.
         """
-        from django.db.migrations.graph import CircularDependencyError
+        from django.db.migrations.exceptions import CircularDependencyError
 
         self.config.sql_items = [
             item("narration", 1, [("test_app2", "sale"), ("test_app", "book")]),

@@ -4,7 +4,7 @@ requires = [ "setuptools>=77.0.3" ]
 
 [project]
 name = "django-migrate-sql-deux"
-version = "3.0.0"
+version = "3.1.0"
 description = "Django Migrations for raw SQL"
 readme = "README.md"
 license = "ISC"
@@ -40,12 +40,12 @@ urls.repository = "https://github.com/browniebroke/django-migrate-sql-deux"
 [dependency-groups]
 dev = [
   "django-stubs>=6.0.9",
-  "mypy>=2.3",
   "psycopg[binary]>=3.2;python_version<'3.15'",
   "psycopg>=3.2;python_version>='3.15'",
   "pytest>=9,<10",
   "pytest-django>=4.5,<5",
   "coverage",
+  "ty>=1.3.0",
 ]
 django52 = [ "django>=5.2a1,<6" ]
 django60 = [ "django>=6.0a1,<6.1; python_version>='3.12'" ]
@@ -103,7 +103,11 @@ lint.per-file-ignores."tests/**/migrations*/*" = [
 lint.isort.known-first-party = [ "django_migrate_sql", "tests" ]
 
 [tool.pyproject-fmt]
+keep_full_version = true
 max_supported_python = "3.15"
+
+[tool.ty]
+terminal.error-on-warning = true
 
 [tool.pytest.ini_options]
 addopts = """\
@@ -134,22 +138,6 @@ exclude_lines = [
   "raise NotImplementedError",
   'if __name__ == "__main__":',
 ]
-
-[tool.mypy]
-check_untyped_defs = true
-disallow_any_generics = true
-disallow_incomplete_defs = true
-disallow_untyped_defs = true
-mypy_path = "src/"
-no_implicit_optional = true
-show_error_codes = true
-warn_unreachable = true
-warn_unused_ignores = true
-plugins = [ "mypy_django_plugin.main" ]
-overrides = [ { module = "tests.*", allow_untyped_defs = true }, { module = "docs.*", ignore_errors = true } ]
-
-[tool.django-stubs]
-django_settings_module = "tests.settings"
 
 [tool.semantic_release]
 version_toml = [ "pyproject.toml:project.version" ]

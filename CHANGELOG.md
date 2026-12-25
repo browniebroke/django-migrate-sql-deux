@@ -2,6 +2,21 @@
 
 <!-- version list -->
 
+## v3.1.0 (2026-12-24)
+
+### Bug Fixes
+
+- Switch from mypy to ty for type checking and fix a few errors
+  ([#432](https://github.com/browniebroke/django-migrate-sql-deux/pull/432),
+  [`3d2c61b`](https://github.com/browniebroke/django-migrate-sql-deux/commit/3d2c61b34b64d28121be3587c0b1dcdfb7893c18))
+
+### Features
+
+- Remove old code left around for unsupported Django versions
+  ([#431](https://github.com/browniebroke/django-migrate-sql-deux/pull/431),
+  [`6ba5f99`](https://github.com/browniebroke/django-migrate-sql-deux/commit/6ba5f990eca61d7f1352b1622208c0c5a94a612d))
+
+
 ## v3.0.0 (2026-11-07)
 
 ### Features
